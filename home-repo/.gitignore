@@ -1,0 +1,13 @@
+# track เฉพาะ index + shared material; repo ลูกเป็น git repo ของมันเอง
+/*
+!AGENTS.md
+!CLAUDE.md
+!.gitignore
+!setup.sh
+!clone-repos.sh
+!remote-checklist.md
+!sync-remotes.sh
+!clean-check.sh
+!templates/
+!wiki/
+!.agents/

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/work/clean-check.sh\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
