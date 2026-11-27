@@ -12,7 +12,7 @@ ORG=MeDee-Sticker   # ← แก้เป็น GitHub org/user ของคุ�
 > มี remote แล้ว จึงไม่อยู่ในลิสต์นี้ — ดู URL ใน `AGENTS.md`)
 
 ## KOPWANG — content automation
-- [ ] `AutoPage/ai-content-studio` — `cd ~/work/AutoPage/ai-content-studio && git remote add origin "git@github.com:$ORG/ai-content-studio.git"`
+- [ ] `AutoPage/ai-content-studio` — `cd ~/work/AutoPage/ai-content-studio && git remote add origin "git@github.com:$ORG/ai-content-studio.git"` (clone ต้นทางเป็นโฟลเดอร์ในเครื่อง `F:\Page Auto\video\page-review\out` — ยังไม่มี origin บน GitHub)
 - [ ] `AutoPage/LiveTiktok-shopee` — `cd ~/work/AutoPage/LiveTiktok-shopee && git remote add origin "git@github.com:$ORG/live-tiktok-shopee.git"`
 - [ ] `AutoPage/Short Video` — `cd ~/work/'AutoPage/Short Video' && git remote add origin "git@github.com:$ORG/short-video.git"`
 

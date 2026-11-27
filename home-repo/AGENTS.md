@@ -8,6 +8,7 @@
 - path ทุกอันอ้างอิงจาก `~/work` — repo ลูกอยู่ใต้โฟลเดอร์นี้ เว้นแต่บรรทัดนั้นระบุ path อื่น
 - ชื่อในเครื่องหมายคำพูด ("หลัก", "AI content") คือชื่อเล่นที่ทีมใช้ — พูดถึงชื่อนี้ให้หมายถึง repo นั้น
 - repo ที่ยังไม่มี remote เขียนว่า `clone จาก (ยังไม่ระบุ)` — `clone-repos.sh --init` จะสร้างโฟลเดอร์ + `git init` ให้
+- ถ้ามีโฟลเดอร์ต้นทางในเครื่อง (ไม่ใช่ remote) ให้เก็บเป็น annotation `— local \`<path>\`` ต่อท้าย ไม่ต้องใส่ใน `clone จาก` — script จะได้ไม่พยายาม clone จาก path ที่เครื่องอื่นไม่มี
 - เติม remote กลับเข้า index: `bash sync-remotes.sh` อ่าน `git remote get-url origin` ของทุก repo ใต้ `~/work` แล้วเขียนทับ `(ยังไม่ระบุ)` ให้เอง (มี `--dry-run` / `--check` / `--check --strict` = gate ว่าโฟลเดอร์ repo ครบทุกตัว)
 - repo ที่โค้ดอยู่บน branch อื่น (ไม่ใช้ default): เติม `— branch \`ชื่อ\`` ต่อท้าย `clone จาก` แล้ว `clone-repos.sh` จะสั่ง `git clone --branch <ชื่อ>` ให้เอง — `AutoPage` ใช้ท่าเรื่องนี้เพราะ `main` ว่าง (โค้ดอยู่บน `freebuff/5c8bff…`)
 - ตั้งเครื่องใหม่: `bash clone-repos.sh --init` (ไม่ใส่ `--init` = clone เฉพาะที่มี remote) ตามด้วย `bash setup.sh`
@@ -27,9 +28,11 @@
 
 ### KOPWANG — content automation (path: `AutoPage`)
 - `AutoPage` — "หลัก" — repo หลักของโปรเจกต์ KOPWANG — clone จาก `https://github.com/MeDee-Sticker/KOPWANG.git` — branch `freebuff/5c8bff7178dc2e3fbd3f443b` — อ่าน `AGENTS.md` ของมันก่อนแก้
-- `AutoPage/ai-content-studio` — "AI Studio" — สร้างคอนเทนต์ด้วย AI — clone จาก (ยังไม่ระบุ)
 - `AutoPage/LiveTiktok-shopee` — "AI content" — คอนเทนต์ TikTok/Shopee — clone จาก (ยังไม่ระบุ)
 - `AutoPage/Short Video` — "Short Video" — สายงานวิดีโอสั้น — clone จาก (ยังไม่ระบุ)
+
+### Auto Video
+- `AutoPage/ai-content-studio` — "AI Studio" — สร้างวิดีโอ — clone จาก (ยังไม่ระบุ) — local `F:\Page Auto\video\page-review\out`
 
 ### Poker
 - `Poker` — "Poker" — PokerAnalysis วิเคราะห์การเล่น — clone จาก (ยังไม่ระบุ)
