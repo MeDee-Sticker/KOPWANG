@@ -82,6 +82,7 @@
 ## Shared material
 
 - `.agents/skills/` — skills ที่ทุก repo ใช้ (1 โฟลเดอร์ = 1 skill ที่มี `SKILL.md`) เพิ่มที่นี่ ไม่ใช่ใน repo ลูก
+- `.agents/skills/explainer-reel-skill/` — "Explainer Reel" — สูตรวิดีโอแนวตั้ง 1080×1920 ด้วย Remotion 2 สูตร (`ExplainerReel` กระดาษครีม 18–20 วิ / `WhatIfReel` what-if 60–90 วิ) — มีแล้ว: `SKILL.md`, `README.md`, `install.sh` — **ยังขาด** `references/` (01–08), `template/` (src + content + ฟอนต์), `assets/` (theme + ฟอนต์ + OFL), `scripts/` (`synth-voice.py`), `console/` — ใช้จริงไม่ได้จนกว่าจะครบ (รอไฟล์จากเจ้าของแพ็ค)
 - `templates/` — เทมเพลต AGENTS.md ของ repo ลูก (`repo-AGENTS.md`): ก๊อปไปวางที่ root ของ repo นั้นแล้วเติม <...>
 - `wiki/` — มาตรฐานโค้ด, glossary, decision record
 - `wiki/installing-skills.md` — วิธีติดตั้ง skill ให้ใช้ได้ทุก repo (symlink ไป `~/.claude/skills` + `~/.agents/skills`)
