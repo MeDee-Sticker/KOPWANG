@@ -13,7 +13,7 @@ ORG=MeDee-Sticker   # ← แก้เป็น GitHub org/user ของคุ�
 
 ## KOPWANG — content automation
 - [ ] `AutoPage/ai-content-studio` — `cd ~/work/AutoPage/ai-content-studio && git remote add origin "git@github.com:$ORG/ai-content-studio.git"` (clone ต้นทางเป็นโฟลเดอร์ในเครื่อง `F:\Page Auto\video\page-review\out` — ยังไม่มี origin บน GitHub)
-- [ ] `AutoPage/LiveTiktok-shopee` — `cd ~/work/AutoPage/LiveTiktok-shopee && git remote add origin "git@github.com:$ORG/live-tiktok-shopee.git"`
+- [ ] `AutoPage/LiveTiktok-shopee` — `cd ~/work/AutoPage/LiveTiktok-shopee && git remote add origin "git@github.com:$ORG/live-tiktok-shopee.git"` (clone ต้นทางเป็นโฟลเดอร์ในเครื่อง `D:\Live Tiktok, Shopee` — ยังไม่มี origin บน GitHub)
 - [ ] `AutoPage/Short Video` — `cd ~/work/'AutoPage/Short Video' && git remote add origin "git@github.com:$ORG/short-video.git"`
 
 ## Poker

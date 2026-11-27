@@ -28,7 +28,7 @@
 
 ### KOPWANG — content automation (path: `AutoPage`)
 - `AutoPage` — "หลัก" — repo หลักของโปรเจกต์ KOPWANG — clone จาก `https://github.com/MeDee-Sticker/KOPWANG.git` — branch `freebuff/5c8bff7178dc2e3fbd3f443b` — อ่าน `AGENTS.md` ของมันก่อนแก้
-- `AutoPage/LiveTiktok-shopee` — "AI content" — คอนเทนต์ TikTok/Shopee — clone จาก (ยังไม่ระบุ)
+- `AutoPage/LiveTiktok-shopee` — "AI content" — คอนเทนต์ TikTok/Shopee — clone จาก (ยังไม่ระบุ) — local `D:\Live Tiktok, Shopee`
 - `AutoPage/Short Video` — "Short Video" — สายงานวิดีโอสั้น — clone จาก (ยังไม่ระบุ)
 
 ### Auto Video
