@@ -58,7 +58,7 @@ bash install.sh /path/to/remotion-project
 
 ## ติดตั้งแบบที่ 2 — เป็นสกิลของ agent
 วางโฟลเดอร์นี้ทั้งโฟลเดอร์ในที่เก็บสกิลของ agent ที่ใช้ เช่น
-`~/.claude/skills/explainer-reel/` (หรือ `.claude/skills/` ระดับโปรเจกต์)
+`~/.claude/skills/explainer-reel-skill/` (หรือ `.claude/skills/` ระดับโปรเจกต์)
 แล้ว agent จะอ่าน `SKILL.md` + `references/*` เองเมื่อเจองานแนวนี้
 
 ## ติดตั้งแบบที่ 3 — พกเป็นไฟล์ zip
