@@ -1,0 +1,53 @@
+{
+  "defaultSlug": "pageauto-demo",
+  "stories": [
+    {
+      "slug": "pageauto-demo",
+      "brand": "Page Auto",
+      "eyebrow": "ตอบแชท 24 ชม.",
+      "menu": [
+        { "label": "ภาพรวม", "desc": "สรุปคิวงาน โพสต์ และแชทวันนี้", "icon": "grid" },
+        { "label": "เชื่อมเพจ", "desc": "ผูกเพจ Facebook ด้วยโทเคน", "icon": "link" },
+        { "label": "คิวโพสต์", "desc": "ตั้งเวลาโพสต์ล่วงหน้า", "icon": "list" },
+        { "label": "โพสต์ดริล", "desc": "เปิดดูโพสต์เดียวแบบละเอียด", "icon": "video" },
+        { "label": "คอนเทนต์ TikTok", "desc": "ดึงคลิปและไอเดียจาก TikTok", "icon": "download" },
+        { "label": "ร่าง TikTok", "desc": "เก็บร่างคลิปก่อนโพสต์", "icon": "note" },
+        { "label": "คลังคลิป", "desc": "ไฟล์วิดีโอที่หยิบใช้ซ้ำได้", "icon": "video" },
+        { "label": "คลังบัญชี", "desc": "บัญชีที่เชื่อมไว้ทั้งหมด", "icon": "key" },
+        { "label": "คอนเทนต์เพจ", "desc": "แคปชันและข้อความของเพจ", "icon": "list" },
+        { "label": "สตูดิโอ", "desc": "เปิดหน้าสร้างใน TikTok", "icon": "sparkles", "external": true },
+        { "label": "ตรวจงาน", "desc": "เปิดคิวรอตรวจโพสต์", "icon": "check", "external": true },
+        { "label": "สร้างคอนเทนต์", "desc": "เปิดเครื่องมือเขียนคอนเทนต์", "icon": "download", "external": true },
+        { "label": "ตอบกลับอัตโนมัติ", "desc": "กฎตอบแชทและคอมเมนต์", "icon": "chat" },
+        { "label": "บันทึกกิจกรรม", "desc": "ประวัติทุกการกระทำในแอป", "icon": "pulse" },
+        { "label": "ตั้งค่า", "desc": "โทเคน เวลาโพสต์ และสิทธิ์", "icon": "sun" }
+      ],
+      "beats": [
+        {
+          "kind": "hero",
+          "frames": 46,
+          "head": ["ให้เพจตอบแชท", "แทนคุณ"],
+          "cta": "ทดลองฟรี",
+          "note": "ไม่ต้องเฝ้าแชท · ตอบใน 1 วิ",
+          "photo": "pageauto/desk.jpg"
+        },
+        { "kind": "screen", "step": 1, "head": "เชื่อมเพจ", "body": "home", "frames": 28 },
+        { "kind": "screen", "step": 2, "head": "เลือกเพจ", "body": "pages", "frames": 30 },
+        { "kind": "screen", "step": 3, "head": "ตั้งกฎตอบ", "body": "rules", "frames": 45 },
+        { "kind": "screen", "head": "ตอบใน 1 วิ", "tone": "ok", "body": "live", "frames": 28 },
+        { "kind": "screen", "head": "ดูกิจกรรม", "body": "activity", "frames": 31 },
+        { "kind": "screen", "head": "ปิดเมื่อไหร่ก็ได้", "body": "off", "frames": 31 },
+        { "kind": "screen", "head": "เมนูอธิบายครบ", "body": "menu", "frames": 78 },
+        {
+          "kind": "endcard",
+          "frames": 58,
+          "head": ["ให้เพจตอบแชท", "แทนคุณ"],
+          "cta": "ทดลองฟรี",
+          "sub": "ไม่ต้องเฝ้าแชท · เชื่อมเพจได้ใน 1 นาที",
+          "icons": 4,
+          "domain": "pageauto.app"
+        }
+      ]
+    }
+  ]
+}

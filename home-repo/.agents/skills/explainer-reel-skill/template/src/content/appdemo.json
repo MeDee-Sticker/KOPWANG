@@ -1,0 +1,34 @@
+{
+  "defaultSlug": "xver-demo",
+  "stories": [
+    {
+      "slug": "xver-demo",
+      "brand": "XVer Cloud Server",
+      "eyebrow": "คิดรายชั่วโมง",
+      "beats": [
+        {
+          "kind": "hero",
+          "frames": 46,
+          "head": ["เช่าเซิร์ฟเวอร์", "ทำโปรเจกต์"],
+          "cta": "เริ่ม ฿6",
+          "photo": "appdemo/desk.jpg"
+        },
+        { "kind": "screen", "step": 1, "head": "เลือกแพลน", "body": "plans", "frames": 28 },
+        { "kind": "screen", "step": 2, "head": "เลือก OS", "body": "os", "frames": 30 },
+        { "kind": "screen", "step": 3, "head": "กดสร้าง", "body": "creating", "frames": 45 },
+        { "kind": "screen", "head": "พร้อมใช้งาน", "tone": "ok", "body": "ready", "frames": 17 },
+        { "kind": "screen", "head": "รันโปรเจกต์ได้เลย", "body": "terminal", "frames": 31 },
+        { "kind": "screen", "head": "ใช้เสร็จกดปิด", "body": "destroy", "frames": 31 },
+        {
+          "kind": "endcard",
+          "frames": 58,
+          "head": ["เช่าเซิร์ฟเวอร์", "ทำโปรเจกต์"],
+          "cta": "เริ่ม ฿6",
+          "sub": "฿0.25/ชม. · ใช้เสร็จลบเครื่อง หยุดคิดเงิน",
+          "icons": 5,
+          "domain": "xver.cloud"
+        }
+      ]
+    }
+  ]
+}

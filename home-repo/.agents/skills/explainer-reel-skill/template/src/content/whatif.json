@@ -1,0 +1,57 @@
+{
+  "fps": 30,
+  "defaultSlug": "whatif-demo",
+  "stories": [
+    {
+      "slug": "whatif-demo",
+      "title": "ถ้าพรุ่งนี้ทุกบ้านปลูกต้นไม้ 1 ต้น",
+      "beats": [
+        {
+          "kind": "title",
+          "punch": "ถ้าพรุ่งนี้ทุกบ้านในกรุงเทพฯ ปลูกต้นไม้ 1 ต้น",
+          "caption": "What if every household in Bangkok planted one tree tomorrow?",
+          "frames": 96
+        },
+        {
+          "kind": "grid",
+          "badge": "ตัวเลขตัวอย่าง",
+          "punch": "คือ 2.8 ล้านต้นในวันเดียว",
+          "caption": "That would be 2.8 million trees in a single day.",
+          "from": 0,
+          "value": 2800000,
+          "unit": "ต้น",
+          "source": "ตัวเลขตัวอย่าง — ใส่แหล่งข้อมูลจริงก่อนเผยแพร่",
+          "frames": 138
+        },
+        {
+          "kind": "delta",
+          "punch": "เทียบกับที่ปลูกได้จริงทั้งปี",
+          "caption": "A whole year of city planting is about 120,000 trees.",
+          "compare": [
+            { "label": "ปลูกจริงทั้งปี", "value": 120000, "tone": "mint" },
+            { "label": "ถ้าทำตามสมมติ", "value": 2800000, "tone": "red" }
+          ],
+          "frames": 120
+        },
+        {
+          "kind": "grid",
+          "punch": "ร่มเงาที่เพิ่มขึ้น",
+          "caption": "At two square metres per tree, that is 5.6 million square metres of shade.",
+          "from": 0,
+          "value": 5600000,
+          "unit": "ตร.ม.",
+          "source": "ตัวเลขตัวอย่าง — 2 ตร.ม. ต่อต้น",
+          "frames": 132
+        },
+        {
+          "kind": "cta",
+          "punch": "อยากให้มีตอนต่อไปเรื่องอะไร?",
+          "caption": "What should we run the numbers on next?",
+          "options": ["ค่าครองชีพ", "รถติด", "อากาศ", "การศึกษา"],
+          "button": "คอมเมนต์เลย",
+          "frames": 150
+        }
+      ]
+    }
+  ]
+}

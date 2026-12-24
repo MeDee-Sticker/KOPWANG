@@ -1,0 +1,180 @@
+/* ============================================================
+   Explainer Paper — ธีมกระดาษครีม (CSS)
+   ใช้กับงาน HTML: thumbnail, overlay, หน้าเว็บโปรโมต, HTML-in-canvas
+   ที่มาค่าเดียวกับ template/src/theme.ts และ assets/theme.tokens.json
+   ปรับ path ของฟอนต์ตามโปรเจกต์ปลายทาง
+   ============================================================ */
+
+@font-face {
+  font-family: "ThaiNoto";
+  src: url("/fonts/NotoSansThai-var.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  /* canvas */
+  --ex-w: 1080px;
+  --ex-h: 1920px;
+  --ex-safe-bottom: 390px;
+
+  /* color */
+  --ex-paper: #f2f0e4;
+  --ex-screen: #fdfbf2;
+  --ex-slot: #e9e6d6;
+  --ex-navy: #1e2840;
+  --ex-red: #d85038;
+  --ex-teal: #30a888;
+  --ex-yellow: #ffd54a;
+  --ex-grey: #9c9a8b;
+  --ex-line: #b2b0a3;
+  --ex-ink: #151515;
+  --ex-green: #2e9e6b;
+
+  /* type */
+  --ex-font: "ThaiNoto", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+  --ex-mono: ui-monospace, "Cascadia Mono", Consolas, "Segoe UI Mono", monospace;
+  --ex-headline: 76px;
+  --ex-headline-sub: 56px;
+  --ex-caption: 46px;
+  --ex-caption-stroke: 9px;
+  --ex-stat: 132px;
+  --ex-label: 26px;
+
+  /* layout */
+  --ex-pad: 70px;
+  --ex-radius: 30px;
+  --ex-border: 8px;
+}
+
+/* ---------- เฟรม 1080×1920 (ย่อด้วย --ex-scale) ---------- */
+.ex-frame {
+  position: relative;
+  width: var(--ex-w);
+  height: var(--ex-h);
+  overflow: hidden;
+  background-color: var(--ex-paper);
+  background-image: radial-gradient(rgba(30, 40, 64, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: var(--ex-font);
+  color: var(--ex-navy);
+  font-weight: 700;
+  transform: scale(var(--ex-scale, 1));
+  transform-origin: top left;
+}
+
+/* ---------- พาดหัว 2 ชั้น + ขีดคาด ---------- */
+.ex-headline {
+  position: absolute;
+  top: 150px;
+  left: var(--ex-pad);
+  width: 940px;
+  font-size: var(--ex-headline);
+  line-height: 1.16;
+  letter-spacing: -0.5px;
+  color: var(--ex-navy);
+}
+.ex-headline__sub {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--ex-headline-sub);
+  line-height: 1.24;
+  color: var(--ex-red);
+}
+.ex-rule {
+  width: 460px;
+  height: 6px;
+  background: var(--ex-navy);
+}
+
+/* ---------- เวที mockup ---------- */
+.ex-stage {
+  position: absolute;
+  top: 452px;
+  left: 110px;
+  width: 860px;
+  height: 520px;
+  border: var(--ex-border) solid var(--ex-navy);
+  border-radius: var(--ex-radius);
+  background: var(--ex-screen);
+}
+
+/* ---------- ถนน + ไม้กั้น ---------- */
+.ex-road {
+  position: absolute;
+  top: 1064px;
+  left: 34px;
+  right: 34px;
+  height: 0;
+  border-top: 5px dashed var(--ex-line);
+}
+.ex-gate {
+  fill: var(--ex-red);
+  stroke: var(--ex-navy);
+  stroke-width: 4;
+}
+.ex-gate--open { fill: var(--ex-green); }
+.ex-gate__stripes {
+  background-image: repeating-linear-gradient(-45deg, #fff 0 13px, transparent 13px 27px);
+}
+
+/* ---------- ซับขอบดำไฮไลต์เหลือง ---------- */
+.ex-caption {
+  position: absolute;
+  top: 1100px;
+  left: 56px;
+  right: 56px;
+  max-width: 980px;
+  font-size: var(--ex-caption);
+  line-height: 1.44;
+  color: #fff;
+  -webkit-text-stroke: var(--ex-caption-stroke) var(--ex-ink);
+  paint-order: stroke fill;
+}
+.ex-caption .ex-hot { color: var(--ex-yellow); }
+
+/* ---------- tracker 3 ช่อง ---------- */
+.ex-tracker {
+  position: absolute;
+  top: 1256px;
+  left: 60px;
+  display: flex;
+  gap: 30px;
+}
+.ex-cell {
+  width: 300px;
+  height: 200px;
+  border-radius: 22px;
+  border: 4px dashed var(--ex-grey);
+  display: grid;
+  place-items: center;
+}
+.ex-cell--active { border-color: var(--ex-red); }
+.ex-cell--done {
+  border: 5px solid var(--ex-navy);
+  background: var(--ex-screen);
+}
+.ex-cell__label {
+  position: absolute;
+  margin-top: 214px;
+  font-size: var(--ex-label);
+  color: var(--ex-navy);
+}
+.ex-check { color: var(--ex-green); }
+
+/* ---------- ตัวเลขใหญ่ (mode stat) ---------- */
+.ex-stat {
+  font-size: var(--ex-stat);
+  color: var(--ex-navy);
+  line-height: 1;
+}
+
+/* ---------- แถบล่างเว้นให้ UI แพลตฟอร์ม ---------- */
+.ex-safe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ex-safe-bottom);
+  pointer-events: none;
+}

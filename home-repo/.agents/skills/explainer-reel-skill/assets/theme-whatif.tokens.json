@@ -1,0 +1,73 @@
+{
+  "$meta": {
+    "name": "whatif-navy",
+    "label": "navy + mint + amber (What-if ยาว)",
+    "source": "แกะจาก FB Reel 1464920881728955 (เพจ DevKub, 1080×1920, 30fps, 84.40 วิ, 12 คัต)",
+    "version": "1.0.0",
+    "license": "โค้ด/ธีมใช้ได้อิสระ • ฟอนต์ Noto Sans Thai = OFL-1.1"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "safeBottom": 470,
+    "safeBottomNote": "คลิปต้นฉบับปล่อยข้อความจบที่ y≈1440; การ์ด CTA ของต้นฉบับล้ำถึง 1750 = ถูก UI บัง — แพ็คนี้ใช้ 1450"
+  },
+  "color": {
+    "bg": { "value": "#0C1424", "role": "พื้น navy ด้านบน" },
+    "bgDeep": { "value": "#070D18", "role": "มุมมืดของ vignette" },
+    "panel": { "value": "#1A263E", "role": "กลางเฟรม / การ์ดเข้ม" },
+    "panelEdge": { "value": "#243253", "role": "เส้นขอบการ์ดเข้ม" },
+    "red": { "value": "#E44038", "role": "ช่องเต็ม, แท่งล้น, ป้ายเตือน" },
+    "mint": { "value": "#72CB85", "role": "ป้ายหัวข้อ (ตัวอักษรดำ) + สถานะผ่าน" },
+    "amber": { "value": "#F0C050", "role": "ตัวเลขใหญ่, พาดหัวเน้น, ปุ่ม CTA" },
+    "blue": { "value": "#3E9BFF", "role": "ครึ่งหลังของ wordmark แบรนด์" },
+    "card": { "value": "#FFFFFF", "role": "การ์ด data-viz" },
+    "cellEmpty": { "value": "#E8E9EF", "role": "ช่องกริดที่ยังไม่เติม" },
+    "caption": { "value": "rgba(6,10,16,0.86)", "role": "กล่องซับอังกฤษ" },
+    "plate": { "value": "rgba(8,12,20,0.82)", "role": "แผ่นรองพาดหัวไทย" },
+    "dim": { "value": "#8C97AD", "role": "บรรทัดที่มา / ตัวเลขรอง" },
+    "white": { "value": "#FFFFFF", "role": "พาดหัว + ซับ" }
+  },
+  "background": {
+    "type": "radial-gradient",
+    "value": "radial-gradient(120% 80% at 50% 38%, #1A263E 0%, #0C1424 58%, #070D18 100%)",
+    "note": "ห้ามใช้สีเรียบ — จะแบนทันที"
+  },
+  "type": {
+    "font": "Noto Sans Thai",
+    "weight": 700,
+    "punch": { "size": 60, "lineHeight": 1.22, "color": "#FFFFFF" },
+    "punchAccent": { "size": 60, "color": "#F0C050" },
+    "number": { "size": 124, "weight": 800, "color": "#F0C050" },
+    "numberUnit": { "size": 56, "color": "#F0C050" },
+    "caption": { "size": 44, "lineHeight": 1.28, "color": "#FFFFFF" },
+    "source": { "size": 28, "color": "#8C97AD" },
+    "badge": { "size": 40, "color": "#08111E" },
+    "brand": { "size": 34, "color": "#FFFFFF", "accent": "#3E9BFF" }
+  },
+  "metrics": {
+    "brand": { "x": 860, "y": 105, "width": 172, "height": 60, "radius": 30 },
+    "badge": { "top": 264, "height": 70, "radius": 18, "paddingX": 34 },
+    "panel": { "x": 85, "top": 390, "width": 910, "height": 500, "radius": 22 },
+    "grid": { "cols": 24, "rows": 14, "cell": 30, "gap": 6, "radius": 4 },
+    "number": { "top": 930 },
+    "source": { "top": 1085 },
+    "punch": { "top": 1170, "radius": 18, "paddingX": 28, "paddingY": 12, "maxWidth": 940 },
+    "caption": { "top": 1300, "width": 822, "radius": 24, "padding": 26 },
+    "strip": { "top": 1450 }
+  },
+  "beats": {
+    "total": 13,
+    "cuts": [7.57, 14.67, 20.17, 24.63, 28.67, 33.77, 40.67, 48.87, 54.9, 61.57, 73.17, 79.4],
+    "rule": "ตัดแข็งทุกบีต, บีตละ 4–8 วิ, ไม่มี fade"
+  },
+  "motion": {
+    "cut": "hard",
+    "countUp": { "frames": 24, "easing": "easeOut" },
+    "gridFill": { "staggerFrames": 5, "perCell": 1.5 },
+    "chip": { "damping": 16, "stiffness": 200, "scaleFrom": 0.6 },
+    "punch": { "damping": 200, "risePx": 28 },
+    "pushIn": { "from": 1, "to": 1.04 }
+  }
+}

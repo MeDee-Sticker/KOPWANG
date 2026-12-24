@@ -1,0 +1,132 @@
+{
+  "$meta": {
+    "name": "handdrawn-paper-ink",
+    "label": "กระดาษครีม + เส้นหมึก + แถบเหลือง mustard (ดรอว์มือ/formula C)",
+    "source": "แกะจาก FB Reel 1144427804972932 (เพจ Bomb x AI, 1080×1920, 30fps, 47.83 วิ, 16 บีต) — สเปกเต็มอยู่ที่ references/09-handdrawn-demo.md",
+    "version": "1.0.0",
+    "license": "โค้ด/ธีมใช้ได้อิสระ • ฟอนต์ handwriting (Mali/Sriracha/Itim) = OFL-1.1 และไม่ได้รวมไฟล์มาในแพ็ค"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "safeBottom": 270,
+    "safeBottomNote": "โซนตายy 1650–1920: วาดพื้นอิฐ/พรมต่อได้ แต่ห้ามมีข้อความสำคัญ — ถูก UI แพลตฟอร์มทับ"
+  },
+  "color": {
+    "paper": { "value": "#EFE3C4", "role": "พื้นกระดาษทั้งคลิป" },
+    "paperHi": { "value": "#F5EEDC", "role": "ไฮไลต์กระดาษที่รับแสง (กลางเฟรม)" },
+    "paperShade": { "value": "#E3D3B2", "role": "เงากระดาษขอบ/มุม vignette" },
+    "ink": { "value": "#14151A", "role": "เส้นหมึกทุกเส้น + ตัวอักษร (เกือบดำ ไม่ใช่น้ำเงิน)" },
+    "nightWall": { "value": "#5B6286", "role": "กำแพงฉากกลางคืน (ม่วงเทาอมฟ้า)" },
+    "nightWindow": { "value": "#223A6B", "role": "หน้าต่าง/พระจันทร์กลางคืน" },
+    "sky": { "value": "#BFDDEA", "role": "ท้องฟ้า/ฉากกลางวัน" },
+    "mustard": { "value": "#F0C23C", "role": "แถบพาดหัว + ป้ายรอง + แสงหลอด (ไม่ใช้เป็นตัวอักษรบนกระดาษ)" },
+    "mint": { "value": "#5DC29A", "role": "ผ่าน / เลือกแล้ว / ไปต่อ / ขอบตัวบอท" },
+    "lavender": { "value": "#B9A8E8", "role": "การ์ด AI / ตัวเลือก / บับเบิ้ลความคิด" },
+    "rust": { "value": "#B4583E", "role": "อันตราย / โกรธ / ไม่ผ่าน / ไม้บรรทัดแดง" },
+    "blanket": { "value": "#2F5647", "role": "ผ้าห่ม ผ้าม่าน (เขียวเข้ม)" },
+    "brick": { "value": "#A69580", "role": "พื้นอิฐ / ฐานฉาก" },
+    "wood": { "value": "#C99A5C", "role": "โต๊ะ เตียง ชั้นวาง" },
+    "plank": { "value": "#A34B32", "role": "พรม/แผ่นไม้ใต้ฉาก (ขอบครีม)" },
+    "creamUI": { "value": "#EFE6D2", "role": "หน้าจอ/การ์ดที่วาดด้วยมือ" },
+    "screenDark": { "value": "#151921", "role": "หน้าจอ monitor/มือถือ (ใช้คู่กับ paper)" }
+  },
+  "colorUsage": {
+    "text": "ink เท่านั้นบนพื้นกระดาษ/แถบ mustard/การ์ด — ห้ามใช้ mustard หรือ mint เป็นตัวอักษร",
+    "headline": "พื้น mustard + ตัวอักษร ink (คอนทราสต์ 10.84)",
+    "semantic": "mint = ผ่าน/ไปต่อ · mustard = ตัวเลือก/ป้าย · lavender = AI/ความคิด · rust = อันตราย/โกรธ — ความหมายต้องคงเดิมทั้งคลิป",
+    "fill": "ถมแบน ไม่ไล่เฉด และถมเหลื่อมจากเส้น 3–5 px",
+    "forbidden": "gradient, เงานุ่ม, ไอคอน 3D, ภาพถ่าย/stock illustration, neon, แบรนด์บั๊กในเฟรม"
+  },
+  "paper": {
+    "base": "#EFE3C4",
+    "noise": { "filter": "feTurbulence baseFrequency=0.8 numOctaves=3", "opacity": 0.12, "blendMode": "multiply" },
+    "fiber": { "filter": "feTurbulence type=fractalNoise baseFrequency=0.02 numOctaves=2", "opacity": 0.06 },
+    "vignette": "radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(34,26,12,0.16) 100%)",
+    "note": "texture คือหัวใจของสูตรนี้ — พื้นเรียบสีเดียวจะกลายเป็น flat vector ทันที"
+  },
+  "roughen": {
+    "filter": "feTurbulence type=fractalNoise baseFrequency=0.015 numOctaves=2 seed=7 + feDisplacementMap scale=6",
+    "applyTo": "เฉพาะเลเยอร์ภาพวาด (path/shape) — ห้ามใส่กับตัวอักษร (จะทำให้อ่านไม่ชัด)",
+    "boil": "ถ้าอยากได้ feel กระดาษสั่น ให้สุ่ม offset เส้น ink ±1–2 px ทุก 3 เฟรม"
+  },
+  "font": {
+    "family": "Mali",
+    "displayName": "Mali (Bold / ExtraBold)",
+    "alternatives": ["Sriracha", "Itim"],
+    "latin": ["Patrick Hand", "Kalam"],
+    "license": "OFL-1.1",
+    "fallbackStack": "'Mali', 'Sriracha', 'Itim', 'Noto Sans Thai', cursive",
+    "note": "ยังไม่ยืนยันชื่อฟอนต์จากต้นฉบับ — เป็นการอนุมานจากภาพนิ่ง; ห้ามใช้ Noto Sans Thai (จะหลุดโทนทันที)",
+    "bundled": false
+  },
+  "type": {
+    "headline": { "size": 48, "lineHeight": 1.1, "weight": 700, "color": "#14151A", "minSize": 36 },
+    "headlineSmall": { "size": 44, "note": "ย่อลงเมื่อข้อความยาว — ไม่เกิน 2 บรรทัด และไม่ดันแถบสูงเกิน 70" },
+    "propLabel": { "size": 34, "weight": 700, "color": "#14151A" },
+    "uiText": { "size": 30, "weight": 600, "color": "#14151A" },
+    "screenText": { "size": 28, "color": "#EFE6D2" },
+    "noSubtitle": true
+  },
+  "layout": {
+    "deadTop": { "y": 0, "height": 150, "note": "โซนว่าง มีแค่ UI แพลตฟอร์มตอนเล่นจริง" },
+    "headline": { "top": 296, "height": 70, "yMax": 366, "rotate": -1.5, "paddingX": 26, "radius": 6, "maxWidth": 860, "measuredWidth17Chars": 529 },
+    "stage": { "top": 360, "yMax": 1650 },
+    "human": { "heightMin": 700, "heightMax": 780, "feetY": 1650, "x": 90 },
+    "bot": { "heightMin": 330, "heightMax": 420 },
+    "props": { "xMin": 400, "xMax": 1400, "note": "ของประกอบต้องไม่ทับแถบพาดหัว" },
+    "deadBottom": { "y": 1650, "height": 270 }
+  },
+  "line": {
+    "strokeWidth": { "min": 8, "max": 10 },
+    "linecap": "round",
+    "linejoin": "round",
+    "wobble": 2,
+    "fillOffset": { "min": 3, "max": 5, "note": "ถมสีเหลื่อมออกนอกเส้น เหมือนระบายสีมือ" },
+    "uiFrame": { "radius": 18, "note": "กรอบจอวาดมือ — เส้นไม่ตรงเป๊ะ ไม่มีเงา" }
+  },
+  "state": {
+    "primary": { "fill": "mint", "ink": "#14151A", "label": "ปุ่มหลัก / ไปต่อ" },
+    "secondary": { "fill": "mustard", "ink": "#14151A", "label": "ขุดลึก / ป้ายรอง" },
+    "ghost": { "fill": "creamUI", "ink": "#14151A", "label": "พอแค่นี้ / ยกเลิก" },
+    "disabled": { "fill": "brick", "ink": "#14151A", "label": "ยังไม่ถึงคิว" },
+    "ai": { "fill": "lavender", "ink": "#14151A", "label": "การ์ด AI / คำถาม" },
+    "danger": { "fill": "rust", "ink": "#EFE3C4", "label": "อันตราย / ห้ามแตะ / ไม่ผ่าน" }
+  },
+  "motion": {
+    "cut": "hard บนขอบประโยคพากย์ (0 เฟรม transition)",
+    "pop": { "type": "spring", "damping": 16, "stiffness": 200, "scaleFrom": 0.85, "rotateFrom": -3, "frames": "10–14" },
+    "headlinePop": { "type": "spring", "damping": 18, "stiffness": 210, "scaleFrom": 0.9, "note": "โผล่ทีเดียวทั้งแถบ ไม่พิมพ์ทีละตัว" },
+    "drawLine": { "property": "strokeDashoffset", "frames": "12–20", "only": "เส้นที่เพิ่งโผล่" },
+    "screenTyping": { "lines": 3, "framesPerLine": 8 },
+    "blink": { "everySec": "2–3", "frames": 2 },
+    "camera": { "pushInMax": 1.04, "note": "กล้องนิ่งเกือบทั้งคลิป — ความเคลื่อนไหวมาจากของที่โผล่" },
+    "beatFrame": "1 ประโยค = 1 Sequence, ความยาว = dur×fps + 6"
+  },
+  "beats": {
+    "total": 16,
+    "structure": 6,
+    "rule": "40–50 วิ, 16±2 ประโยค, ตัดแข็งบนขอบประโยค"
+  },
+  "contrast": {
+    "inkOnPaper": 14.28,
+    "inkOnCreamUI": 14.69,
+    "inkOnMustard": 10.84,
+    "inkOnLavender": 8.53,
+    "inkOnMint": 8.38,
+    "inkOnSky": 12.8,
+    "paperOnScreenDark": 13.79,
+    "paperOnNightWindow": 8.73,
+    "paperOnBlanket": 6.47,
+    "paperOnNightWall": 4.65,
+    "paperOnPlank": 4.56,
+    "inkOnRust": 3.82,
+    "paperOnRust": 3.73,
+    "brickOnPaper": 2.28,
+    "woodOnPaper": 1.99,
+    "mintOnPaper": 1.71,
+    "mustardOnPaper": 1.32,
+    "note": "WCAG: ≥4.5 ตัวอักษรปกติ, ≥3 ตัวใหญ่ ≥24px/≥18.66px bold • mustard/mint/wood ใช้เป็นพื้น/เส้นเท่านั้น ห้ามเป็นตัวอักษร • rust ใช้ได้กับตัวใหญ่หรือพื้นป้าย"
+  }
+}

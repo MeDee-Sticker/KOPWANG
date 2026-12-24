@@ -1,0 +1,173 @@
+/* ธีม "What-if ยาว" — navy + mint + amber (คู่กับ assets/theme-whatif.tokens.json)
+   ใช้กับงาน HTML: หน้าเว็บ, สไลด์, การ์ดสรุป — ค่าต้องตรงกับ whatif-theme.ts */
+
+:root {
+  --wi-bg: #0c1424;
+  --wi-bg-deep: #070d18;
+  --wi-panel: #1a263e;
+  --wi-panel-edge: #243253;
+  --wi-red: #e44038;
+  --wi-mint: #72cb85;
+  --wi-amber: #f0c050;
+  --wi-blue: #3e9bff;
+  --wi-card: #ffffff;
+  --wi-cell: #e8e9ef;
+  --wi-caption: rgba(6, 10, 16, 0.86);
+  --wi-plate: rgba(8, 12, 20, 0.82);
+  --wi-dim: #8c97ad;
+  --wi-ink: #ffffff;
+  --wi-ink-dark: #08111e;
+
+  --wi-font: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
+  --wi-punch: 60px;
+  --wi-number: 124px;
+  --wi-caption-size: 44px;
+  --wi-source: 28px;
+
+  --wi-radius-card: 22px;
+  --wi-radius-plate: 18px;
+  --wi-radius-pill: 999px;
+}
+
+.wi-stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  font-family: var(--wi-font);
+  font-weight: 700;
+  color: var(--wi-ink);
+  background: radial-gradient(
+    120% 80% at 50% 38%,
+    var(--wi-panel) 0%,
+    var(--wi-bg) 58%,
+    var(--wi-bg-deep) 100%
+  );
+  overflow: hidden;
+}
+
+/* แบรนด์บั๊กมุมขวา — อยู่ทุกเฟรม */
+.wi-brand {
+  position: absolute;
+  top: 105px;
+  right: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 22px;
+  border-radius: var(--wi-radius-pill);
+  background: rgba(8, 14, 26, 0.78);
+  border: 1px solid rgba(120, 160, 240, 0.28);
+  font-size: 34px;
+  letter-spacing: 0.2px;
+}
+.wi-brand b { font-weight: 700; }
+.wi-brand span { color: var(--wi-blue); }
+
+/* ป้ายหัวข้อกลางจอ — ใช้เฉพาะบีตที่อ้างข้อเท็จจริง */
+.wi-badge {
+  position: absolute;
+  top: 264px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 34px;
+  border-radius: var(--wi-radius-plate);
+  background: var(--wi-mint);
+  color: var(--wi-ink-dark);
+  font-size: 40px;
+}
+
+/* พาดหัวไทย (บนแผ่นรอง) */
+.wi-punch {
+  position: absolute;
+  top: 1170px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 940px;
+  padding: 12px 28px;
+  border-radius: var(--wi-radius-plate);
+  background: var(--wi-plate);
+  font-size: var(--wi-punch);
+  line-height: 1.22;
+  text-align: center;
+}
+.wi-punch--bare { background: none; padding: 0; }
+.wi-punch em { font-style: normal; color: var(--wi-amber); }
+
+/* ซับอังกฤษ */
+.wi-caption {
+  position: absolute;
+  top: 1300px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 822px;
+  box-sizing: border-box;
+  padding: 26px;
+  border-radius: var(--wi-radius-card);
+  background: var(--wi-caption);
+  font-size: var(--wi-caption-size);
+  line-height: 1.28;
+  text-align: center;
+}
+
+/* บรรทัดที่มา */
+.wi-source {
+  position: absolute;
+  top: 1085px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: var(--wi-source);
+  font-weight: 400;
+  color: var(--wi-dim);
+}
+
+/* การ์ด data-viz + กริดช่อง */
+.wi-panel {
+  position: absolute;
+  top: 390px;
+  left: 85px;
+  width: 910px;
+  height: 500px;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: var(--wi-radius-card);
+  background: var(--wi-card);
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  grid-template-rows: repeat(14, 1fr);
+  gap: 6px;
+}
+.wi-cell {
+  border-radius: 4px;
+  background: var(--wi-cell);
+}
+.wi-cell[data-on="1"] { background: var(--wi-mint); }
+.wi-cell[data-on="2"] { background: var(--wi-red); }
+
+/* ตัวเลขใหญ่ + หน่วย */
+.wi-number {
+  position: absolute;
+  top: 930px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: var(--wi-number);
+  font-weight: 800;
+  color: var(--wi-amber);
+  font-variant-numeric: tabular-nums;
+}
+.wi-number small { font-size: 56px; font-weight: 700; margin-left: 12px; }
+
+/* ปุ่ม CTA สี amber (วางให้จบก่อน y 1450) */
+.wi-cta {
+  display: inline-block;
+  padding: 18px 44px;
+  border-radius: var(--wi-radius-pill);
+  background: var(--wi-amber);
+  color: var(--wi-ink-dark);
+  font-size: 44px;
+}

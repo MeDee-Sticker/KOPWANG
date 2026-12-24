@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>สกิลคอนโซล — Explainer Reel</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">EX</div>
+          <div>
+            <div class="brand-title">สกิลคอนโซล</div>
+            <div class="brand-sub">explainer-reel</div>
+          </div>
+        </div>
+
+        <div class="side-label">สกิล / เอกสาร</div>
+        <nav class="docs" id="docList"></nav>
+
+        <div class="side-foot">
+          <span class="dot" id="healthDot"></span>
+          <span id="healthText">กำลังเชื่อมต่อ…</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="tabs">
+            <button class="tab is-on" data-tab="run">สั่งงาน</button>
+            <button class="tab" data-tab="doc">เอกสาร</button>
+            <button class="tab" data-tab="clips">คลังคลิป</button>
+          </div>
+          <div class="topbar-meta" id="metaInfo">—</div>
+        </header>
+
+        <div class="scroll">
+          <!-- ---------------- สั่งงาน ---------------- -->
+          <section class="pane is-on" id="pane-run">
+            <p class="warn" id="projectWarn" hidden></p>
+            <div class="run-grid">
+              <form class="card form" id="renderForm">
+                <div class="card-head">
+                  <h2 id="renderTitle">สั่งเรนเดอร์ WhatIfReel</h2>
+                  <span class="pill">1080×1920 · 30fps</span>
+                </div>
+
+                <label class="field">
+                  <span>สูตร (composition)</span>
+                  <select id="formula"></select>
+                  <em id="formulaInfo">—</em>
+                </label>
+
+                <label class="field">
+                  <span>เรื่อง</span>
+                  <select id="story"></select>
+                  <em id="storyInfo">—</em>
+                </label>
+
+                <div class="row">
+                  <label class="field grow">
+                    <span>ชื่อไฟล์ออก</span>
+                    <input id="outName" placeholder="เว้นว่าง = ตั้งชื่ออัตโนมัติ" />
+                  </label>
+                  <label class="field w120">
+                    <span>เฟรมตัวอย่าง</span>
+                    <input id="stillFrame" type="number" min="0" value="120" />
+                  </label>
+                </div>
+
+                <label class="check">
+                  <input type="checkbox" id="quickTest" />
+                  <span>ทดสอบเร็ว — เรนเดอร์แค่ 90 เฟรมแรก</span>
+                </label>
+
+                <div class="actions">
+                  <button type="submit" class="btn btn-primary" id="renderBtn">เรนเดอร์ทั้งคลิป</button>
+                  <button type="button" class="btn btn-ghost" id="stillBtn">ดูเฟรมตัวอย่าง</button>
+                </div>
+                <p class="hint">
+                  เรนเดอร์ทั้งคลิปใช้เวลาราว 1–3 นาที · ภาพนิ่งใช้ ~15–30 วิ (bundling ทุกครั้ง)
+                </p>
+              </form>
+
+              <div class="card preview">
+                <div class="card-head">
+                  <h2>ผลลัพธ์</h2>
+                  <span class="pill" id="previewLabel">ยังไม่มี</span>
+                </div>
+                <div class="stage" id="previewStage">
+                  <div class="stage-empty">
+                    <div class="stage-frame"></div>
+                    <p>กด “เรนเดอร์ทั้งคลิป” หรือ “ดูเฟรมตัวอย่าง”</p>
+                  </div>
+                </div>
+                <div class="progress-wrap">
+                  <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+                  <div class="progress-text" id="progressText">พร้อมทำงาน</div>
+                </div>
+                <a class="downlink" id="download" hidden>ดาวน์โหลด / เปิดไฟล์</a>
+              </div>
+            </div>
+
+            <div class="card log-card">
+              <div class="card-head">
+                <h2>Log จาก remotion</h2>
+                <button type="button" class="mini" id="clearLog">ล้าง</button>
+              </div>
+              <pre class="log" id="log"><span class="muted">— ยังไม่มีงาน —</span></pre>
+            </div>
+          </section>
+
+          <!-- ---------------- เอกสาร ---------------- -->
+          <section class="pane" id="pane-doc">
+            <article class="card doc" id="docBody">
+              <p class="muted">เลือกเอกสารจากด้านซ้าย</p>
+            </article>
+          </section>
+
+          <!-- ---------------- คลังคลิป ---------------- -->
+          <section class="pane" id="pane-clips">
+            <div class="card">
+              <div class="card-head">
+                <h2 id="clipWhere">คลิปที่เรนเดอร์แล้ว</h2>
+                <button type="button" class="mini" id="refreshClips">รีเฟรช</button>
+              </div>
+              <div class="clips" id="clipGrid"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

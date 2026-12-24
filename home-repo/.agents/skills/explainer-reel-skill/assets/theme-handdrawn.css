@@ -1,0 +1,161 @@
+/* ธีม "ดรอว์มืออธิบายแอป" — กระดาษครีม + หมึก + แถบ mustard (สูตร C)
+   คู่กับ assets/theme-handdrawn.tokens.json • สเปกเต็มอยู่ที่ references/09-handdrawn-demo.md
+   ใช้กับงาน HTML: หน้าเว็บ, สไลด์, การ์ดสรุป — ค่าต้องตรงกับ tokens
+   ฟอนต์: Mali (OFL) ไม่ได้รวมไฟล์ในแพ็ค — โหลดจาก Google Fonts หรือ @font-face ของโปรเจกต์
+   ห้ามใช้ Noto Sans Thai ในธีมนี้ (จะหลุดโทนทันที) */
+
+:root {
+  /* paper + ink */
+  --hd-paper: #efe3c4;
+  --hd-paper-hi: #f5eedc;
+  --hd-paper-shade: #e3d3b2;
+  --hd-ink: #14151a;
+
+  /* scene */
+  --hd-night-wall: #5b6286;
+  --hd-night-window: #223a6b;
+  --hd-sky: #bfddea;
+  --hd-blanket: #2f5647;
+  --hd-brick: #a69580;
+  --hd-wood: #c99a5c;
+  --hd-plank: #a34b32;
+
+  /* meaning */
+  --hd-mustard: #f0c23c;
+  --hd-mint: #5dc29a;
+  --hd-lavender: #b9a8e8;
+  --hd-rust: #b4583e;
+
+  /* ui */
+  --hd-cream-ui: #efe6d2;
+  --hd-screen-dark: #151921;
+
+  /* type — handwriting only */
+  --hd-font: "Mali", "Sriracha", "Itim", "Noto Sans Thai", cursive;
+  --hd-headline: 48px;
+  --hd-headline-min: 36px;
+  --hd-label: 34px;
+  --hd-ui: 30px;
+
+  /* line */
+  --hd-stroke: 9px;
+  --hd-wobble: 2px;
+  --hd-radius: 18px;
+  --hd-band-height: 70px;
+}
+
+/* ---------- เฟรม 1080×1920 + texture กระดาษ ---------- */
+.hd-stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: var(--hd-font);
+  color: var(--hd-ink);
+  background-color: var(--hd-paper);
+  background-image:
+    radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(34, 26, 12, 0.16) 100%),
+    radial-gradient(rgba(20, 21, 26, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 3px 3px;
+}
+/* noise ละเอียดทับทั้งเฟรม (multiply) — ถ้าไม่มีชั้นนี้ภาพจะกลายเป็น flat vector */
+.hd-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- แถบพาดหัวปากกาเน้นข้อความ (y 296–366) ---------- */
+.hd-headline-band {
+  position: absolute;
+  top: 296px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  height: var(--hd-band-height);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 860px;
+  padding: 0 26px;
+  border-radius: 6px;
+  background: var(--hd-mustard);
+  color: var(--hd-ink);
+  font-size: var(--hd-headline);
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: none; /* ปากกาไฮไลต์ ไม่ใช่ปุ่ม — ห้ามใส่เงา */
+}
+
+/* ---------- เส้นหมึก (ใช้กับ SVG path) ---------- */
+.hd-ink {
+  fill: none;
+  stroke: var(--hd-ink);
+  stroke-width: var(--hd-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* ถมสีเหลื่อมออกนอกเส้น 3–5 px — ให้ความรู้สึกระบายสีมือ */
+.hd-fill-offset { transform: translate(4px, 3px); }
+
+/* ---------- ขอบหยักของแถบ (clip-path ใช้บน div ที่มีพื้นสี) ---------- */
+.hd-torn {
+  clip-path: polygon(0 6%, 3% 0, 12% 4%, 24% 1%, 38% 5%, 52% 0, 66% 4%, 80% 1%, 92% 5%, 100% 2%,
+    99% 96%, 88% 100%, 74% 97%, 60% 100%, 46% 96%, 32% 100%, 18% 97%, 6% 100%, 1% 94%);
+}
+
+/* ---------- หน้าจอ/การ์ดวาดมือ ---------- */
+.hd-screen {
+  box-sizing: border-box;
+  border: var(--hd-stroke) solid var(--hd-ink);
+  border-radius: var(--hd-radius);
+  background: var(--hd-cream-ui);
+  font-family: var(--hd-font);
+}
+.hd-screen--dark { background: var(--hd-screen-dark); color: var(--hd-cream-ui); }
+.hd-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--hd-ui);
+}
+.hd-row[data-done="1"]::before {
+  content: "✓";
+  color: var(--hd-mint);
+  font-weight: 700;
+}
+
+/* ---------- ปุ่ม/การ์ดตามความหมาย (คงความหมายเดิมทั้งคลิป) ---------- */
+.hd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border: var(--hd-stroke) solid var(--hd-ink);
+  border-radius: var(--hd-radius);
+  background: var(--hd-cream-ui);
+  color: var(--hd-ink);
+  font-family: var(--hd-font);
+  font-size: var(--hd-label);
+  box-shadow: none;
+}
+.hd-btn--primary { background: var(--hd-mint); }
+.hd-btn--secondary { background: var(--hd-mustard); }
+.hd-btn--ai { background: var(--hd-lavender); }
+.hd-btn--danger { background: var(--hd-rust); color: var(--hd-paper); }
+.hd-btn--disabled { background: var(--hd-brick); }
+
+/* ---------- โซนห้ามวางข้อความ ---------- */
+.hd-dead-top { position: absolute; top: 0; left: 0; right: 0; height: 150px; }
+.hd-dead-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 270px; }
+
+/* ---------- SVG roughen filter (คัดลอกไปวางใน <defs> ของฉาก) ----------
+   ใส่กับเลเยอร์ภาพวาดเท่านั้น — ห้ามใส่กับตัวอักษร
+   <filter id="hd-rough">
+     <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="7"/>
+     <feDisplacementMap in="SourceGraphic" scale="6"/>
+   </filter>
+*/

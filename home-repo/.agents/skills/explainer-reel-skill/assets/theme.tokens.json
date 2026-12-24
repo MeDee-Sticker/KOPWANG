@@ -1,0 +1,100 @@
+{
+  "$meta": {
+    "name": "explainer-paper",
+    "label": "กระดาษครีม + navy + แดงอิฐ",
+    "source": "แกะจาก FB Reel 1640244490978104 (1080×1920, 30fps, 18.70 วิ)",
+    "version": "1.0.0",
+    "license": "โค้ด/ธีมใช้ได้อิสระ • ฟอนต์ Noto Sans Thai = OFL-1.1"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "safeBottom": 390,
+    "safeBottomNote": "แถบล่าง 390px เว้นให้ UI ของ Facebook/TikTok — อย่าวางตัวอักษรลงไป"
+  },
+  "color": {
+    "paper": { "value": "#F2F0E4", "role": "พื้นกระดาษครีมทั้งเฟรม" },
+    "screen": { "value": "#FDFBF2", "role": "พื้นในจอ mockup + ช่อง tracker ที่ผ่านแล้ว" },
+    "slot": { "value": "#E9E6D6", "role": "แท่งกราฟที่ยังไม่ใช่ค่าล่าสุด" },
+    "navy": { "value": "#1E2840", "role": "พาดหัว, ขอบ, เสาไม้กั้น, แผ่นรองโลโก้สีขาว" },
+    "red": { "value": "#D85038", "role": "พาดหัวรอง, ช่องที่กำลังพูด, ไม้กั้นที่ยังปิด, แท่งกราฟล่าสุด" },
+    "teal": { "value": "#30A888", "role": "จุดที่ 3 ของแถบหัวจอ (ตกแต่งเท่านั้น)" },
+    "yellow": { "value": "#FFD54A", "role": "คำไฮไลต์ในซับ, จุดที่ 2 ของแถบหัวจอ" },
+    "grey": { "value": "#9C9A8B", "role": "ช่องที่ยังไม่ถึง / ไอคอนรอ" },
+    "line": { "value": "#B2B0A3", "role": "เส้นถนน dashed" },
+    "ink": { "value": "#151515", "role": "ขอบดำของซับ (stroke)" },
+    "green": { "value": "#2E9E6B", "role": "ไม้กั้นที่เปิดแล้ว + เครื่องหมายถูก" },
+    "white": { "value": "#FFFFFF", "role": "ตัวอักษรซับ / ลายไม้กั้น / โลโก้บนแผ่น navy" }
+  },
+  "colorUsage": {
+    "textOnPaper": "navy (หรือ ink สำหรับซับ/บอดี้ที่ต้องการดำสนิท)",
+    "textOnNavy": "white หรือ yellow",
+    "accentTextLargeOnly": "red — ใช้กับพาดหัวรอง/ป้ายขนาดใหญ่เท่านั้น",
+    "decorativeOnly": "teal, line, grey — ห้ามใช้เป็นตัวอักษรเล็กบนกระดาษ",
+    "highlightInCaption": "yellow บน stroke ink"
+  },
+  "texture": {
+    "paperDots": {
+      "backgroundImage": "radial-gradient(rgba(30,40,64,0.05) 1px, transparent 1px)",
+      "backgroundSize": "28px 28px"
+    },
+    "gateStripes": {
+      "backgroundImage": "repeating-linear-gradient(-45deg, #FFFFFF 0 13px, transparent 13px 27px)",
+      "baseColor": "#D85038"
+    }
+  },
+  "font": {
+    "family": "ThaiNoto",
+    "displayName": "Noto Sans Thai",
+    "file": "NotoSansThai-var.ttf",
+    "variableWeights": "100 900",
+    "defaultWeight": 700,
+    "license": "OFL-1.1",
+    "fallbackStack": "'Noto Sans Thai', 'ThaiNoto', 'Leelawadee UI', 'Tahoma', sans-serif",
+    "monoStack": "ui-monospace, 'Cascadia Mono', 'Consolas', 'Segoe UI Mono', monospace",
+    "note": "loopless ตัวหนา ใกล้อ้างอิงที่สุดในบรรดา open source ที่ลอง — ไม่ใช้ IBM Plex (แคบ/บางกว่า)"
+  },
+  "type": {
+    "headline": { "size": 76, "lineHeight": 1.16, "letterSpacing": -0.5, "weight": 700, "color": "navy" },
+    "headlineSub": { "size": 56, "lineHeight": 1.24, "weight": 700, "color": "red" },
+    "caption": { "size": 46, "lineHeight": 1.44, "weight": 700, "stroke": 9, "strokeColor": "ink", "color": "white" },
+    "trackerLabel": { "size": 26, "weight": 700 },
+    "statNumber": { "size": 132, "weight": 700, "color": "navy" },
+    "headlineRule": { "width": 460, "height": 6, "color": "navy" }
+  },
+  "layout": {
+    "headline": { "x": 70, "top": 150, "width": 940 },
+    "stage": { "x": 110, "top": 452, "width": 860, "height": 520, "radius": 30, "border": 8 },
+    "road": { "y": 1064, "inset": 34, "dashWidth": 5 },
+    "gate": { "height": 78, "arm": 132, "thickness": 15, "postsX": [258, 540, 822] },
+    "caption": { "top": 1100, "side": 56, "maxWidth": 980 },
+    "tracker": { "top": 1256, "x": 60, "cellWidth": 300, "cellHeight": 200, "gap": 30 },
+    "strip": { "top": 1530 }
+  },
+  "state": {
+    "trackerPending": { "border": "dashed 4 grey", "fill": "transparent", "icon": "grey @ opacity .55" },
+    "trackerActive": { "border": "dashed 4 red", "fill": "transparent", "icon": "red" },
+    "trackerDone": { "border": "solid 5 navy", "fill": "screen", "thumb": "brand|chart|stat", "check": "green 46px" },
+    "gateClosed": { "fill": "red + white stripes", "angle": 0 },
+    "gateOpen": { "fill": "green", "angle": -62 }
+  },
+  "motion": {
+    "gateOpen": { "type": "spring", "damping": 15, "stiffness": 80 },
+    "captionPop": { "type": "spring", "damping": 16, "stiffness": 200, "scaleFrom": 0.94 },
+    "headlineRule": { "type": "spring", "fromFrame": 6, "scaleXFrom": 0 },
+    "beatLength": "3 วิ / 90 เฟรม ต่อฉาก"
+  },
+  "contrast": {
+    "navyOnPaper": 12.81,
+    "inkOnPaper": 15.97,
+    "whiteOnNavy": 14.66,
+    "navyOnYellow": 10.38,
+    "redOnPaper": 3.58,
+    "tealOnPaper": 2.59,
+    "greenOnPaper": 2.95,
+    "greyOnPaper": 2.48,
+    "lineOnPaper": 1.91,
+    "note": "WCAG: ≥4.5 = ตัวอักษรปกติ, ≥3 = ตัวใหญ่ ≥24px/≥18.66px bold. red/teal/grey ใช้ได้เฉพาะตัวใหญ่หรือตกแต่ง"
+  }
+}

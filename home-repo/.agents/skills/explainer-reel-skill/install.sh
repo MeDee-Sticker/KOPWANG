@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ติดตั้งเทมเพลต ExplainerReel ลงโปรเจกต์ Remotion ปลายทาง (ไม่เขียนทับไฟล์เดิม)
+# ติดตั้งเทมเพลต WhatIfReel (สูตร B) ลงโปรเจกต์ Remotion ปลายทาง (ไม่เขียนทับไฟล์เดิม)
 # ใช้: bash install.sh /path/to/remotion-project [--dry-run]
 set -euo pipefail
 
@@ -37,13 +37,14 @@ copy_file() {
 }
 
 echo "==> โค้ดเทมเพลต -> $DEST/src"
-for f in ExplainerReel.tsx ExplainerTracker.tsx ExplainerStage.tsx ExplainerCaption.tsx fonts.ts theme.ts story.ts captionTokens.ts brands.ts charts.ts \
-         WhatIfReel.tsx WhatIfChrome.tsx DotGrid.tsx whatif-theme.ts; do
+for f in fonts.ts theme.ts brands.ts charts.ts \
+         WhatIfReel.tsx WhatIfChrome.tsx DotGrid.tsx whatif-theme.ts \
+         AppDemoReel.tsx appdemo-theme.ts PageAutoReel.tsx pageauto-theme.ts; do
   copy_file "$SRC/$f" "$DEST/src/$f"
 done
 
 echo "==> เนื้อหาตัวอย่าง -> $DEST/src/content"
-for f in ai-news.json voice.json whatif.json whatif-voice.json; do
+for f in whatif.json whatif-voice.json appdemo.json pageauto.json; do
   copy_file "$SRC/content/$f" "$DEST/src/content/$f"
 done
 
@@ -54,6 +55,10 @@ echo "==> ฟอนต์ -> $DEST/public/fonts"
 copy_file "$PUB/fonts/NotoSansThai-var.ttf" "$DEST/public/fonts/NotoSansThai-var.ttf"
 copy_file "$HERE/assets/fonts/OFL-NotoSansThai.txt" "$DEST/public/fonts/OFL-NotoSansThai.txt"
 
+echo "==> ภาพ hero ของสูตร F -> $DEST/public"
+copy_file "$PUB/appdemo/desk.jpg" "$DEST/public/appdemo/desk.jpg"
+copy_file "$PUB/pageauto/desk.jpg" "$DEST/public/pageauto/desk.jpg"
+
 echo
 echo "สรุป: copy $copied ไฟล์, skip $skipped ไฟล์"
 if [ "$DRY_RUN" = "--dry-run" ]; then
@@ -63,8 +68,8 @@ fi
 cat <<'NEXT'
 
 ขั้นต่อไป (ทำด้วยมือ 4 อย่าง):
-  1) เพิ่ม <Composition id="ExplainerReel" ...> และ id="WhatIfReel" จาก template/src/Root.tsx เข้า Root ของโปรเจกต์
-  2) ถ้ามี src/theme.ts อยู่แล้ว ให้ merge ค่า CANVAS/FONTS/PAPER/EXPLAINER/RADIUS (อย่าเขียนทับ)
+  1) เพิ่ม <Composition> ของสูตรที่ใช้ (WhatIfReel / AppDemoReel / PageAutoReel) จาก template/src/Root.tsx เข้า Root ของโปรเจกต์
+  2) ถ้ามี src/theme.ts อยู่แล้ว ให้ merge ค่า CANVAS/FONTS/RADIUS (อย่าเขียนทับ)
   3) ตรวจ tsconfig.json ว่าเปิด "resolveJsonModule": true
   4) ถ้าอยากได้เสียงพากย์: ใส่ใน .env (อย่า commit)
          ELEVENLABS_API_KEY=...
@@ -73,6 +78,7 @@ cat <<'NEXT'
      แล้วพากย์: python scripts/synth-voice.py --formula WhatIfReel --dry-run  (ดูก่อน)
                python scripts/synth-voice.py --formula WhatIfReel            (เรียก API จริง)
 
-แล้วรัน: npx tsc --noEmit && npx remotion render ExplainerReel out/explainer.mp4 \
-  --props='{"storySlug":"example-6beats"}' --log=error
+แล้วรัน: npx tsc --noEmit && npx remotion render WhatIfReel out/whatif.mp4 --log=error
+สูตร F: npx remotion render AppDemoReel out/app-demo.mp4 --log=error   (ธีมมืด)
+         npx remotion render PageAutoReel out/pageauto.mp4 --log=error (ธีมสว่าง)
 NEXT
